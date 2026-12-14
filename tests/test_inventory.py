@@ -78,6 +78,19 @@ class TestAddItem:
         with pytest.raises(ValueError, match="количество должно быть больше 0"):
             inventory.add_item("Сахар", -3)
 
+    def test_add_item_with_spaces_normalizes_name(self) -> None:
+        """Имя с пробелами по краям нормализуется при добавлении."""
+        inventory = Inventory()
+        inventory.add_item(" Кофе ", 10)
+        assert inventory.get_stock("Кофе") == 10
+
+    def test_add_item_spaces_and_existing_item_merge(self) -> None:
+        """Добавление с пробелами объединяется с существующей записью без пробелов."""
+        inventory = Inventory()
+        inventory.add_item("Кофе", 5)
+        inventory.add_item(" Кофе ", 3)
+        assert inventory.get_stock("Кофе") == 8
+
 
 class TestConsumeItem:
     """Тесты метода consume_item."""
@@ -162,6 +175,13 @@ class TestConsumeItem:
         inventory.consume_item("Зёрна кофе", 5)
         assert inventory.get_stock("Зёрна кофе") == 0
 
+    def test_consume_item_with_spaces_normalizes_name(self) -> None:
+        """Списание с пробелами по краям работает с нормализованным именем."""
+        inventory = Inventory()
+        inventory.add_item("Кофе", 10)
+        inventory.consume_item("  Кофе  ", 4)
+        assert inventory.get_stock("Кофе") == 6
+
 
 class TestGetStock:
     """Тесты метода get_stock."""
@@ -194,6 +214,12 @@ class TestGetStock:
         inventory = Inventory()
         with pytest.raises(ValueError, match="имя ингредиента не может быть пустым"):
             inventory.get_stock("   ")
+
+    def test_get_stock_with_spaces_normalizes_name(self) -> None:
+        """get_stock с пробелами по краям находит ингредиент, добавленный без пробелов."""
+        inventory = Inventory()
+        inventory.add_item("Кофе", 10)
+        assert inventory.get_stock(" Кофе ") == 10
 
 
 class TestGetLowStock:

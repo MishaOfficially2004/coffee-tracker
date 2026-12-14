@@ -28,6 +28,7 @@ class Inventory:
 
         if not name.strip():
             raise ValueError("имя ингредиента не может быть пустым")
+        name = name.strip()
 
         if not isinstance(quantity, int) or isinstance(quantity, bool):
             raise TypeError("количество должно быть целым числом")
@@ -57,6 +58,7 @@ class Inventory:
 
         if not name.strip():
             raise ValueError("имя ингредиента не может быть пустым")
+        name = name.strip()
 
         if not isinstance(quantity, int) or isinstance(quantity, bool):
             raise TypeError("количество должно быть целым числом")
@@ -90,6 +92,8 @@ class Inventory:
 
         if not name.strip():
             raise ValueError("имя ингредиента не может быть пустым")
+
+        name = name.strip()
 
         return self._stock.get(name, 0)
 
