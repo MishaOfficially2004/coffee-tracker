@@ -73,6 +73,8 @@ class Inventory:
             raise ValueError(f"недостаточно ингредиента '{name}'")
 
         self._stock[name] -= quantity
+        if self._stock[name] == 0:
+            del self._stock[name]
 
     def get_stock(self, name: str) -> int:
         """Вернуть текущий остаток ингредиента.

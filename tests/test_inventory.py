@@ -175,6 +175,14 @@ class TestConsumeItem:
         inventory.consume_item("Зёрна кофе", 5)
         assert inventory.get_stock("Зёрна кофе") == 0
 
+    def test_consume_item_zero_stock_removed_from_low_stock(self) -> None:
+        """После списания в ноль ингредиент удаляется из get_low_stock(threshold=0), но get_stock возвращает 0."""
+        inventory = Inventory()
+        inventory.add_item("Зёрна кофе", 5)
+        inventory.consume_item("Зёрна кофе", 5)
+        assert inventory.get_stock("Зёрна кофе") == 0
+        assert inventory.get_low_stock(threshold=0) == {}
+
     def test_consume_item_with_spaces_normalizes_name(self) -> None:
         """Списание с пробелами по краям работает с нормализованным именем."""
         inventory = Inventory()
