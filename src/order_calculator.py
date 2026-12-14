@@ -71,4 +71,4 @@ def calculate_order_total(items: list[dict], discount_percent: float = 0.0) -> f
     # Расчет итоговой стоимости
     subtotal = sum(item["price"] * item["quantity"] for item in items)
     total = subtotal * (1 - discount_percent / 100)
-    return float(total)
+    return round(float(total), 2)

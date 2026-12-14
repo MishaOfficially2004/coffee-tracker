@@ -29,6 +29,12 @@ class TestCalculateOrderTotalNormalCalculation:
         items = [{"name": "Эспрессо", "price": 150.0, "quantity": 1}]
         assert calculate_order_total(items) == 150.0
 
+    def test_float_rounding(self):
+        """Округление результата до 2 знаков после запятой."""
+        items = [{"name": "Конфета", "price": 0.1, "quantity": 3}]
+        # 0.1 * 3 = 0.30000000000000004, после round(..., 2) -> 0.3
+        assert calculate_order_total(items) == 0.3
+
 
 class TestCalculateOrderTotalDiscounts:
     """Тесты применения скидки."""
