@@ -32,6 +32,9 @@ def calculate_order_total(items: list[dict], discount_percent: float = 0.0) -> f
         if "name" not in item or not isinstance(item["name"], str):
             raise TypeError("name должен быть строкой")
 
+        if not item["name"].strip():
+            raise ValueError("название товара не может быть пустым")
+
         # Проверка price (int или float, но не bool)
         if (
             "price" not in item

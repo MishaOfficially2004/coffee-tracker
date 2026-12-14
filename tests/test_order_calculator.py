@@ -77,6 +77,18 @@ class TestCalculateOrderTotalValueError:
         with pytest.raises(ValueError, match="items не может быть пустым"):
             calculate_order_total([])
 
+    def test_empty_name(self):
+        """Пустая строка в name."""
+        items = [{"name": "", "price": 100.0, "quantity": 1}]
+        with pytest.raises(ValueError, match="название товара не может быть пустым"):
+            calculate_order_total(items)
+
+    def test_whitespace_only_name(self):
+        """name состоит только из пробелов."""
+        items = [{"name": "   ", "price": 100.0, "quantity": 1}]
+        with pytest.raises(ValueError, match="название товара не может быть пустым"):
+            calculate_order_total(items)
+
     def test_negative_price(self):
         """Отрицательная цена."""
         items = [{"name": "Чай", "price": -50.0, "quantity": 1}]
